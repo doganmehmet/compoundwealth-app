@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompoundWealth - Product Overview</title>
+    <style>
+        :root {
+            --bg: #f5f1e8;
+            --surface: rgba(255, 255, 255, 0.82);
+            --surface-strong: #ffffff;
+            --text: #1f2933;
+            --muted: #52606d;
+            --line: rgba(31, 41, 51, 0.12);
+            --brand: #0f766e;
+            --brand-dark: #115e59;
+            --accent: #c2410c;
+            --hero-start: #fff7ed;
+            --hero-end: #ecfeff;
+            --shadow: 0 18px 50px rgba(20, 30, 40, 0.10);
+            --radius: 22px;
+            --max: 1120px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background:
+                radial-gradient(circle at top left, rgba(15, 118, 110, 0.10), transparent 28%),
+                radial-gradient(circle at top right, rgba(194, 65, 12, 0.10), transparent 30%),
+                linear-gradient(180deg, #fffdf9 0%, var(--bg) 100%);
+        }
+
+        a {
+            color: var(--brand-dark);
+        }
+
+        .wrap {
+            width: min(var(--max), calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(14px);
+            background: rgba(255, 253, 249, 0.82);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+        }
+
+        .brand {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.95rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--muted);
+        }
+
+        .hero {
+            padding: 64px 0 28px;
+        }
+
+        .hero-panel {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 28px;
+            padding: 34px;
+            border-radius: calc(var(--radius) + 6px);
+            background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--brand-dark);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin: 0 0 14px;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 5vw, 4.25rem);
+            letter-spacing: -0.04em;
+            max-width: 11ch;
+            margin-top: 18px;
+        }
+
+        h2 {
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            letter-spacing: -0.03em;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+        }
+
+        p {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        .lead {
+            font-size: 1.1rem;
+            max-width: 60ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .button.primary {
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .button.secondary {
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--text);
+            border-color: rgba(31, 41, 51, 0.10);
+        }
+
+        .hero-card {
+            align-self: stretch;
+            padding: 24px;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(31, 41, 51, 0.08);
+        }
+
+        .stat-list,
+        .card-grid,
+        .steps,
+        .assumption-grid,
+        .faq-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .stat-list {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 20px;
+        }
+
+        .stat,
+        .card,
+        .step,
+        .assumption,
+        .faq,
+        .callout {
+            padding: 22px;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 24px rgba(20, 30, 40, 0.05);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .section {
+            padding: 28px 0;
+        }
+
+        .section-header {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            max-width: 70ch;
+        }
+
+        .card-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .steps {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .step-number {
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            margin-bottom: 14px;
+            border-radius: 50%;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--brand), var(--accent));
+        }
+
+        .assumption-grid,
+        .faq-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 12px 0 0;
+            color: var(--muted);
+        }
+
+        li + li {
+            margin-top: 8px;
+        }
+
+        .formula {
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: #102a43;
+            color: #f0f4f8;
+            font-size: 0.98rem;
+            overflow-x: auto;
+        }
+
+        .formula code {
+            color: inherit;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .callout {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.10), rgba(194, 65, 12, 0.10));
+        }
+
+        .footer {
+            padding: 40px 0 60px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 940px) {
+            .hero-panel,
+            .card-grid,
+            .steps,
+            .assumption-grid,
+            .faq-grid,
+            .stat-list {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 36px;
+            }
+
+            .hero-panel {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                max-width: none;
+            }
+
+            .wrap {
+                width: min(var(--max), calc(100% - 22px));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="#top">CompoundWealth</a>
+            <nav class="nav" aria-label="Page sections">
+                <a href="#overview">Overview</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#features">Features</a>
+                <a href="#assumptions">Assumptions</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="wrap hero-panel">
+                <div>
+                    <span class="eyebrow">Clearer long-term investing projections</span>
+                    <h1>See what compounding can do for your money.</h1>
+                    <p class="lead">CompoundWealth is a simple iOS calculator for projecting how a starting balance, recurring contributions, and an expected annual return can grow over time. It is built for clarity first: you enter the inputs, and the app immediately shows the future value, total contributions, estimated return, and a year-by-year growth chart.</p>
+                    <p>Instead of making investing feel abstract, CompoundWealth turns the long-term picture into something concrete. It helps users test scenarios, compare assumptions, and understand how time, consistency, and return rate work together.</p>
+                    <div class="hero-actions">
+                        <a class="button primary" href="#how-it-works">Learn How To Use It</a>
+                        <a class="button secondary" href="#assumptions">Read The Assumptions</a>
+                    </div>
+                </div>
+
+                <aside class="hero-card" aria-label="Product summary">
+                    <h3>What the app shows</h3>
+                    <div class="stat-list">
+                        <div class="stat">
+                            <strong>Future Value</strong>
+                            <span>Your projected total at the end of the selected horizon.</span>
+                        </div>
+                        <div class="stat">
+                            <strong>Contributions</strong>
+                            <span>The total amount you add over time, excluding growth.</span>
+                        </div>
+                        <div class="stat">
+                            <strong>Return</strong>
+                            <span>The estimated growth beyond your starting amount and deposits.</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 18px;">The app also includes onboarding, a stacked growth chart, chart sharing, and settings for appearance and language.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section" id="overview">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>What CompoundWealth is for</h2>
+                    <p>CompoundWealth is designed for people who want a fast, understandable answer to questions like: "What happens if I invest for 20 years?", "How much difference does an extra monthly deposit make?", or "How sensitive is my plan to return assumptions?"</p>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Simple enough to use in seconds</h3>
+                        <p>The main screen focuses on the inputs that matter most: starting amount, monthly contribution, yearly contribution, expected return, number of years, and compounding frequency.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Detailed enough to be useful</h3>
+                        <p>You do not just get one total. The app breaks the result into starting value, contributions, and return, then visualizes the mix over time with a growth chart.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Private by design</h3>
+                        <p>Calculations run locally on the device. Investment inputs are not sent to a server, and the current build does not persist calculation inputs between sessions.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="how-it-works">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>How to use the app</h2>
+                    <p>The experience is intentionally lightweight. New users see a short onboarding flow, and then the calculator becomes the main screen. From there, every change updates the results immediately.</p>
+                </div>
+
+                <div class="steps">
+                    <article class="step">
+                        <div class="step-number">1</div>
+                        <h3>Start with your current balance</h3>
+                        <p>Enter the amount you already have invested under <strong>Initial Value</strong>. This is the principal that begins compounding right away.</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-number">2</div>
+                        <h3>Add recurring deposits</h3>
+                        <p>Use <strong>Monthly Contribution</strong> for regular monthly investing, <strong>Yearly Contribution</strong> for once-a-year additions, or both if your plan includes both patterns.</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-number">3</div>
+                        <h3>Choose return and time</h3>
+                        <p>Set the expected annual return percentage and the number of years. The app allows annual return values between <strong>-100%</strong> and <strong>100%</strong>, and years must be a whole number greater than <strong>0</strong>.</p>
+                    </article>
+                    <article class="step">
+                        <div class="step-number">4</div>
+                        <h3>Review the projection</h3>
+                        <p>Check the calculated future value, contribution total, and investment return. Then use the growth chart to understand how the balance evolves year by year, and optionally share the chart snapshot.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>What is inside the current app</h2>
+                    <p>The current build focuses on the core job: making compound-growth projections easier to understand, easier to compare, and easier to explain to yourself or someone else.</p>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Projection inputs</h3>
+                        <ul>
+                            <li>Initial value</li>
+                            <li>Monthly contribution</li>
+                            <li>Yearly contribution</li>
+                            <li>Expected annual return</li>
+                            <li>Investment horizon in years</li>
+                            <li>Compounding frequency: annually, semiannually, quarterly, monthly, or daily</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Results and visualization</h3>
+                        <ul>
+                            <li>Large future value summary</li>
+                            <li>Breakdown of starting amount, contributions, and return</li>
+                            <li>Stacked area chart for year-by-year growth</li>
+                            <li>Readable chart axis labels that scale for longer horizons</li>
+                            <li>One-tap chart sharing as an image</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Quality-of-life details</h3>
+                        <ul>
+                            <li>Short onboarding flow for first launch</li>
+                            <li>Input validation for invalid or negative cash-entry values</li>
+                            <li>Appearance setting for system, light, or dark mode</li>
+                            <li>Language selection menu</li>
+                            <li>Local calculation flow without account creation</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>What the numbers mean</h2>
+                    <p>CompoundWealth is meant to help users separate what they added from what compounding added. That distinction is one of the most useful parts of the app.</p>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Starting</h3>
+                        <p>The amount you begin with. This is your initial principal before any new deposits are added.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Contributions</h3>
+                        <p>The total of all monthly and yearly deposits over the selected period. This number does not include growth.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Return</h3>
+                        <p>The estimated growth beyond your contributed cash. In the app, this is calculated as future value minus the starting amount minus all contributions.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="assumptions">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>Assumptions and methodology</h2>
+                    <p>This section matters. CompoundWealth is not trying to predict the market; it is illustrating a scenario based on the values the user enters. The output is only as realistic as the assumptions behind it.</p>
+                </div>
+
+                <div class="formula">
+                    <code>Future Value = compounded starting balance + compounded monthly contribution stream + compounded yearly contribution stream</code>
+                </div>
+
+                <div class="assumption-grid" style="margin-top: 16px;">
+                    <article class="assumption">
+                        <h3>Fixed annual return</h3>
+                        <p>The app assumes one constant annual return rate for the entire projection period. Real investment returns usually vary from year to year, sometimes dramatically.</p>
+                    </article>
+                    <article class="assumption">
+                        <h3>End-of-period contributions</h3>
+                        <p>Recurring contributions are modeled as being added at the end of each period rather than the beginning. This is a standard ordinary-annuity assumption.</p>
+                    </article>
+                    <article class="assumption">
+                        <h3>Monthly deposits are converted by compounding frequency</h3>
+                        <p>If the user selects monthly compounding, the monthly contribution is applied as entered. For other compounding frequencies, the app converts the monthly amount into an equivalent per-period deposit. For example, a $100 monthly contribution with annual compounding is treated as $1,200 added once per year at period end.</p>
+                    </article>
+                    <article class="assumption">
+                        <h3>Yearly contributions are separate</h3>
+                        <p>Yearly contributions are treated as an additional end-of-year deposit stream. They are not merged into the monthly contribution field, so both can be used at the same time.</p>
+                    </article>
+                    <article class="assumption">
+                        <h3>Compounding options are discrete</h3>
+                        <p>The current build supports annual, semiannual, quarterly, monthly, and daily compounding. Daily compounding uses <strong>365</strong> periods per year.</p>
+                    </article>
+                    <article class="assumption">
+                        <h3>Whole-year timeline</h3>
+                        <p>The investment horizon is entered in whole years only. The chart also presents yearly snapshots rather than daily or monthly timeline points.</p>
+                    </article>
+                    <article class="assumption">
+                        <h3>No taxes, fees, inflation, or withdrawals</h3>
+                        <p>The model does not currently subtract taxes, management fees, trading costs, inflation, or planned withdrawals. That means the projection can look better than a real-world outcome.</p>
+                    </article>
+                    <article class="assumption">
+                        <h3>Display formatting in the current build</h3>
+                        <p>Results are formatted using US-dollar currency styling in the app's current implementation. That is a display choice, not a statement about account currency or geography.</p>
+                    </article>
+                </div>
+
+                <div class="callout" style="margin-top: 18px;">
+                    <h3>Important note</h3>
+                    <p>CompoundWealth is an educational planning and visualization tool. It is helpful for comparing scenarios and understanding compounding behavior, but it is not financial advice and it does not guarantee outcomes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>Best ways to use CompoundWealth</h2>
+                    <p>Users get the most value from the app when they treat it as a scenario tool rather than a prediction engine.</p>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <h3>Compare contribution habits</h3>
+                        <p>Test how increasing monthly deposits changes the end result. Small recurring changes often matter more than users expect.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Stress-test expectations</h3>
+                        <p>Run conservative, moderate, and optimistic return assumptions to see how sensitive a goal is to market performance.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Explain the long term visually</h3>
+                        <p>Use the chart and summary cards to show the difference between cash added and investment growth, especially when discussing a plan with a partner, client, or family member.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="faq">
+            <div class="wrap">
+                <div class="section-header">
+                    <h2>Frequently asked questions</h2>
+                    <p>The questions below reflect the most important things a user should understand before relying on a projection.</p>
+                </div>
+
+                <div class="faq-grid">
+                    <article class="faq">
+                        <h3>Is this financial advice?</h3>
+                        <p>No. The app is for educational and planning purposes only. Users should speak with a qualified financial professional before making investment decisions.</p>
+                    </article>
+                    <article class="faq">
+                        <h3>Does the app send my numbers anywhere?</h3>
+                        <p>No investment inputs are sent to a server. Calculations happen locally on the device. The app may remember basic interface preferences such as onboarding completion, appearance mode, and language.</p>
+                    </article>
+                    <article class="faq">
+                        <h3>Can I use both monthly and yearly contributions?</h3>
+                        <p>Yes. The current implementation supports both at the same time, and both are included in the future value calculation.</p>
+                    </article>
+                    <article class="faq">
+                        <h3>Why is the result only an estimate?</h3>
+                        <p>Because the model assumes a fixed return and ignores factors like volatility, fees, taxes, inflation, and withdrawals. Real portfolios do not grow in a perfectly smooth line.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <p><strong>CompoundWealth</strong> helps people understand how a starting balance, consistent contributions, and time can work together through compounding.</p>
+            <p>Questions or feedback: <a href="mailto:compoundwealth.app@gmail.com">compoundwealth.app@gmail.com</a></p>
+            <div class="footer-links">
+                <a href="./support.html">Support</a>
+                <a href="./privacy-policy.html">Privacy Policy</a>
+            </div>
+            <p style="margin-top: 14px;">Last updated: April 11, 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
