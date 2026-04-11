@@ -92,9 +92,7 @@
         }
 
         .hero-panel {
-            display: grid;
-            grid-template-columns: 1.3fr 0.9fr;
-            gap: 28px;
+            display: block;
             padding: 34px;
             border-radius: calc(var(--radius) + 6px);
             background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
@@ -172,26 +170,12 @@
             border-color: rgba(31, 41, 51, 0.10);
         }
 
-        .hero-card {
-            align-self: stretch;
-            padding: 24px;
-            border-radius: var(--radius);
-            background: rgba(255, 255, 255, 0.82);
-            border: 1px solid rgba(31, 41, 51, 0.08);
-        }
-
-        .stat-list,
         .card-grid,
         .steps,
         .assumption-grid,
         .faq-grid {
             display: grid;
             gap: 16px;
-        }
-
-        .stat-list {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            margin-top: 20px;
         }
 
         .stat,
@@ -205,13 +189,6 @@
             background: var(--surface);
             border: 1px solid var(--line);
             box-shadow: 0 8px 24px rgba(20, 30, 40, 0.05);
-        }
-
-        .stat strong {
-            display: block;
-            font-size: 1.4rem;
-            margin-bottom: 6px;
-            color: var(--text);
         }
 
         .section {
@@ -293,12 +270,10 @@
         }
 
         @media (max-width: 940px) {
-            .hero-panel,
             .card-grid,
             .steps,
             .assumption-grid,
-            .faq-grid,
-            .stat-list {
+            .faq-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -354,25 +329,6 @@
                         <a class="button secondary" href="#assumptions">Read The Assumptions</a>
                     </div>
                 </div>
-
-                <aside class="hero-card" aria-label="Product summary">
-                    <h3>What the app shows</h3>
-                    <div class="stat-list">
-                        <div class="stat">
-                            <strong>Future Value</strong>
-                            <span>Your projected total at the end of the selected horizon.</span>
-                        </div>
-                        <div class="stat">
-                            <strong>Contributions</strong>
-                            <span>The total amount you add over time, excluding growth.</span>
-                        </div>
-                        <div class="stat">
-                            <strong>Return</strong>
-                            <span>The estimated growth beyond your starting amount and deposits.</span>
-                        </div>
-                    </div>
-                    <p style="margin-top: 18px;">The app also includes onboarding, a stacked growth chart, chart sharing, and settings for appearance and language.</p>
-                </aside>
             </div>
         </section>
 
