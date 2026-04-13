@@ -325,8 +325,8 @@
                 <div>
                     <span class="eyebrow">Clearer long-term investing projections</span>
                     <h1>See what compounding can do for your money.</h1>
-                    <p>CompoundWealth is a simple iOS calculator for projecting how a starting balance, recurring contributions, and an expected annual return can grow over time. It is built for clarity first: you enter the inputs, and the app immediately shows the future value, total contributions, estimated return, and a year-by-year growth chart. The goal is to give users a fast, readable way to explore long-term investing scenarios without digging through spreadsheets, building formulas manually, or guessing how regular deposits and compounding frequency may change the final outcome.</p>
-                    <p>Instead of making investing feel abstract, CompoundWealth turns the long-term picture into something concrete. It helps users test scenarios, compare assumptions, and understand how time, consistency, and return rate work together.</p>
+                    <p>CompoundWealth is a simple iOS calculator for projecting how a starting balance, recurring contributions, and an expected annual return can grow over time. It is built for clarity first: you enter the inputs, and the app immediately shows the future value, total contributions, estimated interest, and a year-by-year growth chart. The goal is to give users a fast, readable way to explore long-term investing scenarios without digging through spreadsheets, building formulas manually, or guessing how regular deposits and compounding frequency may change the final outcome.</p>
+                    <p>Beyond a single projection, CompoundWealth lets you compare scenarios side-by-side with a built-in What-If toggle, track when your balance crosses meaningful milestones, and inspect any specific year on an interactive growth chart. It turns the long-term picture into something concrete — helping you test scenarios, compare assumptions, and understand how time, consistency, and return rate work together.</p>
                     <div class="hero-actions">
                         <a class="button primary" href="#how-it-works">Learn How To Use It</a>
                         <a class="button secondary" href="#assumptions">Read The Assumptions</a>
@@ -384,8 +384,8 @@
                     </article>
                     <article class="step">
                         <div class="step-number">4</div>
-                        <h3>Review the projection</h3>
-                        <p>Check the calculated future value, contribution total, and investment return. Then use the growth chart to understand how the balance evolves year by year, and optionally share the chart snapshot.</p>
+                        <h3>Review and compare</h3>
+                        <p>Check the future value, contribution total, and interest earned. Tap any point on the growth chart to see the balance at that year. Enable the What-If toggle to overlay an alternative scenario, or scan the milestone list to see when your balance crosses $25K, $100K, $1M, and so on. You can share a summary image at any time.</p>
                     </article>
                 </div>
             </div>
@@ -402,22 +402,35 @@
                     <article class="card">
                         <h3>Projection inputs</h3>
                         <ul>
-                            <li>Initial value</li>
+                            <li>Initial investment with live thousands-separator formatting</li>
                             <li>Monthly contribution</li>
                             <li>Yearly contribution</li>
-                            <li>Expected annual return</li>
-                            <li>Investment horizon in years</li>
-                            <li>Compounding frequency: annually, semiannually, quarterly, monthly, or daily</li>
+                            <li>Expected annual return (slider, 0–25%)</li>
+                            <li>Investment horizon in years (slider, 1–50)</li>
+                            <li>Compounding frequency: annual, semiannual, quarterly, monthly, or daily (daily is the default)</li>
+                            <li>Contribution timing: end of period (default) or start of period, configurable in Settings</li>
                         </ul>
                     </article>
                     <article class="card">
                         <h3>Results and visualization</h3>
                         <ul>
-                            <li>Large future value summary</li>
-                            <li>Breakdown of starting amount, contributions, and return</li>
-                            <li>Stacked area chart for year-by-year growth</li>
-                            <li>Readable chart axis labels that scale for longer horizons</li>
-                            <li>One-tap chart sharing as an image</li>
+                            <li>Animated future-value summary with total-growth percentage</li>
+                            <li>Breakdown of principal, contributions, and interest</li>
+                            <li>Growth chart with Total Value and Contributed lines, so interest is visible as the gap between them</li>
+                            <li>Interactive chart: drag to reveal the exact value and year at any point</li>
+                            <li>Y-axis auto-scaled with K / M / B / T suffixes; the principal line is always highlighted</li>
+                            <li>Year-by-year breakdown table toggle</li>
+                            <li>Milestone tracker showing when the balance crosses $1K, $5K, $10K, $25K, up to $1M</li>
+                            <li>Share a rendered summary image via the standard iOS share sheet</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>What-If comparison</h3>
+                        <ul>
+                            <li>Toggle a second scenario with its own return rate and monthly contribution</li>
+                            <li>The alternative projection overlays the chart as a dashed indigo line</li>
+                            <li>Side-by-side result card showing the difference in future value</li>
+                            <li>Useful for stress-testing return assumptions or deposit discipline</li>
                         </ul>
                     </article>
                     <article class="card">
@@ -426,8 +439,9 @@
                             <li>Short onboarding flow for first launch</li>
                             <li>Input validation for invalid or negative cash-entry values</li>
                             <li>Appearance setting for system, light, or dark mode</li>
-                            <li>Language selection menu</li>
+                            <li>Language selection menu with 18+ languages fully localized</li>
                             <li>Local calculation flow without account creation</li>
+                            <li>Haptic feedback while adjusting sliders and text fields</li>
                         </ul>
                     </article>
                 </div>
