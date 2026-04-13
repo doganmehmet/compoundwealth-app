@@ -92,12 +92,68 @@
         }
 
         .hero-panel {
-            display: block;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 32px;
+            align-items: center;
             padding: 34px;
             border-radius: calc(var(--radius) + 6px);
             background: linear-gradient(135deg, var(--hero-start), var(--hero-end));
             box-shadow: var(--shadow);
             border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .hero-copy p,
+        .hero-copy .lead {
+            max-width: 52ch;
+        }
+
+        .hero-aside {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 24px;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 8px 24px rgba(20, 30, 40, 0.06);
+        }
+
+        .hero-aside .store-badge img {
+            display: block;
+            height: 56px;
+            width: auto;
+        }
+
+        .hero-aside .qr {
+            width: 168px;
+            height: 168px;
+            display: block;
+            border-radius: 12px;
+            background: #fff;
+            padding: 8px;
+            border: 1px solid var(--line);
+        }
+
+        .hero-aside .qr img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .hero-aside .scan-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin: 0;
+            text-align: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero-panel {
+                grid-template-columns: 1fr;
+            }
         }
 
         .eyebrow {
@@ -322,7 +378,7 @@
     <main id="top">
         <section class="hero">
             <div class="wrap hero-panel">
-                <div>
+                <div class="hero-copy">
                     <span class="eyebrow">Clearer long-term investing projections</span>
                     <h1>See what compounding can do for your money.</h1>
                     <p>CompoundWealth is a simple iOS calculator for projecting how a starting balance, recurring contributions, and an expected annual return can grow over time. It is built for clarity first: you enter the inputs, and the app immediately shows the future value, total contributions, estimated interest, and a year-by-year growth chart. The goal is to give users a fast, readable way to explore long-term investing scenarios without digging through spreadsheets, building formulas manually, or guessing how regular deposits and compounding frequency may change the final outcome.</p>
@@ -332,6 +388,15 @@
                         <a class="button secondary" href="#assumptions">Read The Assumptions</a>
                     </div>
                 </div>
+                <aside class="hero-aside" aria-label="Download CompoundWealth">
+                    <a class="store-badge" href="https://apps.apple.com/us/app/compoundwealth/id6761814014" aria-label="Download on the App Store">
+                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+                    </a>
+                    <div class="qr" aria-hidden="true">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data=https%3A%2F%2Fapps.apple.com%2Fus%2Fapp%2Fcompoundwealth%2Fid6761814014" alt="QR code to CompoundWealth on the App Store">
+                    </div>
+                    <p class="scan-label">Scan to open in the App Store</p>
+                </aside>
             </div>
         </section>
 
