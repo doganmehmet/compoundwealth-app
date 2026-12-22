@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CompoundWealth - Product Overview</title>
+    <link rel="icon" type="image/png" href="./images/icon.png">
+    <link rel="apple-touch-icon" href="./images/icon.png">
     <style>
         :root {
             --bg: #f5f1e8;
@@ -74,11 +76,60 @@
         }
 
         .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             font-size: 1rem;
             font-weight: 700;
             letter-spacing: 0.02em;
             text-decoration: none;
             color: var(--text);
+        }
+
+        .brand img {
+            width: 28px;
+            height: 28px;
+            border-radius: 22.5%;
+        }
+
+        .app-icon {
+            display: block;
+            width: 112px;
+            height: 112px;
+            border-radius: 22.5%;
+            box-shadow: 0 10px 28px rgba(20, 30, 40, 0.18);
+        }
+
+        .shots {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .shots img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 24px rgba(20, 30, 40, 0.06);
+        }
+
+        /* On phones the screenshots sit in a row to swipe through. */
+        @media (max-width: 640px) {
+            .shots {
+                grid-template-columns: none;
+                grid-auto-flow: column;
+                grid-auto-columns: 74%;
+                gap: 14px;
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                padding-bottom: 14px;
+            }
+
+            .shots img { scroll-snap-align: center; box-shadow: none; }
         }
 
         .nav {
@@ -370,7 +421,7 @@
 <body>
     <header class="topbar">
         <div class="wrap topbar-inner">
-            <a class="brand" href="#top">CompoundWealth</a>
+            <a class="brand" href="#top"><img src="./images/icon.png" alt="" width="28" height="28">CompoundWealth</a>
             <nav class="nav" aria-label="Page sections">
                 <a href="#overview">Overview</a>
                 <a href="#how-it-works">How It Works</a>
@@ -395,6 +446,7 @@
                     </div>
                 </div>
                 <aside class="hero-aside" aria-label="Download CompoundWealth">
+                    <img class="app-icon" src="./images/icon.png" alt="CompoundWealth app icon" width="112" height="112">
                     <a class="store-badge" href="https://apps.apple.com/us/app/compoundwealth/id6761814014" aria-label="Download on the App Store">
                         <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
                     </a>
@@ -403,6 +455,16 @@
                     </div>
                     <p class="scan-label">Scan to open in the App Store</p>
                 </aside>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Screenshots">
+            <div class="wrap">
+                <div class="shots" tabindex="0" role="group" aria-label="App screenshots">
+                    <img src="./images/growth.jpg" width="720" height="1564" alt="See how savings can grow: $25,000 plus $500 a month at 7% becomes $361,432 after 20 years, shown as a chart of principal, contributions and interest.">
+                    <img src="./images/compare.jpg" width="720" height="1564" alt="Compare two scenarios: a dashed line on the growth chart shows a what-if total of $506,033.">
+                    <img src="./images/milestones.jpg" width="720" height="1564" alt="Know when you could get there: estimated dates for reaching $50,000, $100,000 and $250,000.">
+                </div>
             </div>
         </section>
 
