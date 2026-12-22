@@ -28,6 +28,12 @@
 
         html {
             scroll-behavior: smooth;
+            /* Keep section headings clear of the sticky top bar. */
+            scroll-padding-top: 72px;
+        }
+
+        @media (max-width: 560px) {
+            html { scroll-padding-top: 130px; }
         }
 
         body {
@@ -381,8 +387,8 @@
                 <div class="hero-copy">
                     <span class="eyebrow">Clearer long-term investing projections</span>
                     <h1>See what compounding can do for your money.</h1>
-                    <p>CompoundWealth is a simple iOS calculator for projecting how a starting balance, recurring contributions, and an expected annual return can grow over time. It is built for clarity first: you enter the inputs, and the app immediately shows the future value, total contributions, estimated interest, and a year-by-year growth chart. The goal is to give users a fast, readable way to explore long-term investing scenarios without digging through spreadsheets, building formulas manually, or guessing how regular deposits and compounding frequency may change the final outcome.</p>
-                    <p>Beyond a single projection, CompoundWealth lets you compare scenarios side-by-side with a built-in What-If toggle, track when your balance crosses meaningful milestones, and inspect any specific year on an interactive growth chart. It turns the long-term picture into something concrete — helping you test scenarios, compare assumptions, and understand how time, consistency, and return rate work together.</p>
+                    <p>CompoundWealth is a compound interest calculator for iPhone and iPad. Enter a starting amount, regular deposits, and an expected return, and see right away what the total could be, how much of it you put in, and how much is interest.</p>
+                    <p>Drag across the chart to see any point in time, compare your plan with a what-if, and find out when you would pass each milestone.</p>
                     <div class="hero-actions">
                         <a class="button primary" href="#how-it-works">Learn How To Use It</a>
                         <a class="button secondary" href="#assumptions">Read The Assumptions</a>
@@ -410,15 +416,15 @@
                 <div class="card-grid">
                     <article class="card">
                         <h3>Simple enough to use in seconds</h3>
-                        <p>The main screen focuses on the inputs that matter most: starting amount, monthly contribution, yearly contribution, expected return, number of years, and compounding frequency.</p>
+                        <p>The main screen focuses on the inputs that matter most: starting amount, monthly and yearly deposits, expected return, time, and compounding frequency.</p>
                     </article>
                     <article class="card">
                         <h3>Detailed enough to be useful</h3>
-                        <p>You do not just get one total. The app breaks the result into starting value, contributions, and return, then visualizes the mix over time with a growth chart.</p>
+                        <p>You do not just get one total. The app splits the result into principal, contributions, and interest, and the chart shows how that mix changes over time.</p>
                     </article>
                     <article class="card">
                         <h3>Private by design</h3>
-                        <p>Calculations run locally on the device. Investment inputs are not sent to a server, and the current build does not persist calculation inputs between sessions.</p>
+                        <p>Calculations run on your device, with no account and no tracking. Your numbers are saved on your device so they are there next time, and are not sent to us.</p>
                     </article>
                 </div>
             </div>
@@ -428,29 +434,29 @@
             <div class="wrap">
                 <div class="section-header">
                     <h2>How to use the app</h2>
-                    <p>The experience is intentionally lightweight. New users see a short onboarding flow, and then the calculator becomes the main screen. From there, every change updates the results immediately.</p>
+                    <p>After a short welcome screen, everything happens in one place, and every change updates the result immediately.</p>
                 </div>
 
                 <div class="steps">
                     <article class="step">
                         <div class="step-number">1</div>
                         <h3>Start with your current balance</h3>
-                        <p>Enter the amount you already have invested under <strong>Initial Value</strong>. This is the principal that begins compounding right away.</p>
+                        <p>Enter the amount you already have under <strong>Initial Investment</strong>. This is the principal that begins compounding right away.</p>
                     </article>
                     <article class="step">
                         <div class="step-number">2</div>
-                        <h3>Add recurring deposits</h3>
-                        <p>Use <strong>Monthly Contribution</strong> for regular monthly investing, <strong>Yearly Contribution</strong> for once-a-year additions, or both if your plan includes both patterns.</p>
+                        <h3>Add regular deposits</h3>
+                        <p>Use <strong>Monthly</strong>, <strong>Yearly</strong>, or both.</p>
                     </article>
                     <article class="step">
                         <div class="step-number">3</div>
                         <h3>Choose return and time</h3>
-                        <p>Set the expected annual return percentage and the number of years. The app allows annual return values between <strong>-100%</strong> and <strong>100%</strong>, and years must be a whole number greater than <strong>0</strong>.</p>
+                        <p>Set the <strong>Annual Return</strong> with the slider, or type any rate from <strong>-99%</strong> to <strong>100%</strong>. Choose 1 to 50 years, or tap the calendar for exact dates. Add an inflation rate to see the result in today's money.</p>
                     </article>
                     <article class="step">
                         <div class="step-number">4</div>
                         <h3>Review and compare</h3>
-                        <p>Check the future value, contribution total, and interest earned. Tap any point on the growth chart to see the balance at that year. Enable the What-If toggle to overlay an alternative scenario, or scan the milestone list to see when your balance crosses $25K, $100K, $1M, and so on. You can share a summary image at any time.</p>
+                        <p>Touch and drag across the chart to see the balance on any date, or switch to the yearly table. Turn on What-If to compare a different return or monthly deposit. Milestones show when you would pass each round amount, and Share turns the result into an image.</p>
                     </article>
                 </div>
             </div>
@@ -459,54 +465,52 @@
         <section class="section" id="features">
             <div class="wrap">
                 <div class="section-header">
-                    <h2>What is inside the current app</h2>
-                    <p>The current build focuses on the core job: making compound-growth projections easier to understand, easier to compare, and easier to explain to yourself or someone else.</p>
+                    <h2>What is inside version 2.0</h2>
+                    <p>Everything here has one job: making compound growth easier to understand, compare, and explain.</p>
                 </div>
 
                 <div class="card-grid">
                     <article class="card">
                         <h3>Projection inputs</h3>
                         <ul>
-                            <li>Initial investment with live thousands-separator formatting</li>
-                            <li>Monthly contribution</li>
-                            <li>Yearly contribution</li>
-                            <li>Expected annual return (slider, 0–25%)</li>
-                            <li>Investment horizon in years (slider, 1–50)</li>
-                            <li>Compounding frequency: annual, semiannual, quarterly, monthly, or daily (daily is the default)</li>
-                            <li>Contribution timing: end of period (default) or start of period, configurable in Settings</li>
+                            <li>Initial investment, plus monthly and yearly deposits</li>
+                            <li>Annual return from -99% to 100%</li>
+                            <li>1 to 50 years, or an exact date range</li>
+                            <li>Daily, monthly, quarterly, twice-yearly, or yearly compounding</li>
+                            <li>Optional inflation rate</li>
+                            <li>Deposits at the start or end of each period</li>
+                            <li>ACT/365, ACT/360, or ACT/Actual day counts</li>
                         </ul>
                     </article>
                     <article class="card">
                         <h3>Results and visualization</h3>
                         <ul>
-                            <li>Animated future-value summary with total-growth percentage</li>
-                            <li>Breakdown of principal, contributions, and interest</li>
-                            <li>Growth chart with Total Value and Contributed lines, so interest is visible as the gap between them</li>
-                            <li>Interactive chart: drag to reveal the exact value and year at any point</li>
-                            <li>Y-axis auto-scaled with K / M / B / T suffixes; the principal line is always highlighted</li>
-                            <li>Year-by-year breakdown table toggle</li>
-                            <li>Milestone tracker showing when the balance crosses $1K, $5K, $10K, $25K, up to $1M</li>
-                            <li>Share a rendered summary image via the standard iOS share sheet</li>
+                            <li>Future value with total interest and growth on what you paid in</li>
+                            <li>Stacked chart of principal, contributions, and interest</li>
+                            <li>Touch and drag to see any point in time</li>
+                            <li>Year-by-year table of deposits, interest, and balance</li>
+                            <li>Milestones with the month you would reach each one</li>
+                            <li>The result in today's money when you set an inflation rate</li>
+                            <li>A summary image to share</li>
                         </ul>
                     </article>
                     <article class="card">
                         <h3>What-If comparison</h3>
                         <ul>
-                            <li>Toggle a second scenario with its own return rate and monthly contribution</li>
-                            <li>The alternative projection overlays the chart as a dashed indigo line</li>
-                            <li>Side-by-side result card showing the difference in future value</li>
-                            <li>Useful for stress-testing return assumptions or deposit discipline</li>
+                            <li>A second scenario with its own return and monthly deposit</li>
+                            <li>Shown on the chart as a dashed line</li>
+                            <li>The new total and the difference, side by side</li>
                         </ul>
                     </article>
                     <article class="card">
                         <h3>Quality-of-life details</h3>
                         <ul>
-                            <li>Short onboarding flow for first launch</li>
-                            <li>Input validation for invalid or negative cash-entry values</li>
-                            <li>Appearance setting for system, light, or dark mode</li>
-                            <li>Language selection menu with 18+ languages fully localized</li>
-                            <li>Local calculation flow without account creation</li>
-                            <li>Haptic feedback while adjusting sliders and text fields</li>
+                            <li>18 languages, with right-to-left layouts for Arabic, Persian, and Urdu</li>
+                            <li>Currency that follows your region, or one you choose</li>
+                            <li>Light and dark appearance</li>
+                            <li>A two-column layout on iPad</li>
+                            <li>Your numbers are kept on your device between visits</li>
+                            <li>No account needed</li>
                         </ul>
                     </article>
                 </div>
@@ -522,16 +526,16 @@
 
                 <div class="card-grid">
                     <article class="card">
-                        <h3>Starting</h3>
-                        <p>The amount you begin with. This is your initial principal before any new deposits are added.</p>
+                        <h3>Principal</h3>
+                        <p>The amount you begin with, before any deposits are added.</p>
                     </article>
                     <article class="card">
                         <h3>Contributions</h3>
                         <p>The total of all monthly and yearly deposits over the selected period. This number does not include growth.</p>
                     </article>
                     <article class="card">
-                        <h3>Return</h3>
-                        <p>The estimated growth beyond your contributed cash. In the app, this is calculated as future value minus the starting amount minus all contributions.</p>
+                        <h3>Interest</h3>
+                        <p>What compounding added: the future value minus the principal and all contributions. The growth percentage compares this with everything you paid in, so your own deposits never count as growth.</p>
                     </article>
                 </div>
             </div>
@@ -551,35 +555,35 @@
                 <div class="assumption-grid" style="margin-top: 16px;">
                     <article class="assumption">
                         <h3>Fixed annual return</h3>
-                        <p>The app assumes one constant annual return rate for the entire projection period. Real investment returns usually vary from year to year, sometimes dramatically.</p>
+                        <p>The app uses one constant annual rate for the whole period. Real returns vary from year to year, sometimes dramatically.</p>
                     </article>
                     <article class="assumption">
-                        <h3>End-of-period contributions</h3>
-                        <p>Recurring contributions are modeled as being added at the end of each period rather than the beginning. This is a standard ordinary-annuity assumption.</p>
+                        <h3>Deposit timing</h3>
+                        <p>Deposits are added at the end of each month or year by default. You can switch to the start of the period in Settings, which gives each deposit a little longer to grow.</p>
                     </article>
                     <article class="assumption">
-                        <h3>Monthly deposits are converted by compounding frequency</h3>
-                        <p>If the user selects monthly compounding, the monthly contribution is applied as entered. For other compounding frequencies, the app converts the monthly amount into an equivalent per-period deposit. For example, a $100 monthly contribution with annual compounding is treated as $1,200 added once per year at period end.</p>
+                        <h3>Monthly deposits stay monthly</h3>
+                        <p>A monthly deposit is added every month, whatever the compounding frequency. Between compounding dates, the app uses the equivalent monthly rate, so the full-year growth always matches the frequency you chose.</p>
                     </article>
                     <article class="assumption">
-                        <h3>Yearly contributions are separate</h3>
-                        <p>Yearly contributions are treated as an additional end-of-year deposit stream. They are not merged into the monthly contribution field, so both can be used at the same time.</p>
+                        <h3>Yearly deposits are separate</h3>
+                        <p>Yearly deposits are a second stream, added once every twelve months. You can use both at the same time.</p>
                     </article>
                     <article class="assumption">
-                        <h3>Compounding options are discrete</h3>
-                        <p>The current build supports annual, semiannual, quarterly, monthly, and daily compounding. Daily compounding uses <strong>365</strong> periods per year.</p>
+                        <h3>The rate is nominal</h3>
+                        <p>The annual return is treated as a nominal rate and divided by the number of compounding periods. At the same rate, more frequent compounding gives a slightly higher result.</p>
                     </article>
                     <article class="assumption">
-                        <h3>Whole-year timeline</h3>
-                        <p>The investment horizon is entered in whole years only. The chart also presents yearly snapshots rather than daily or monthly timeline points.</p>
+                        <h3>Whole years or exact dates</h3>
+                        <p>Whole years are treated as twelve equal months each. Date ranges use the actual days between the two dates and the day-count basis chosen in Settings. ACT/360 earns slightly more than ACT/365 at the same rate.</p>
                     </article>
                     <article class="assumption">
-                        <h3>No taxes, fees, inflation, or withdrawals</h3>
-                        <p>The model does not currently subtract taxes, management fees, trading costs, inflation, or planned withdrawals. That means the projection can look better than a real-world outcome.</p>
+                        <h3>No taxes, fees, or withdrawals</h3>
+                        <p>The model does not subtract taxes, fees, trading costs, or withdrawals, so a real outcome may be lower.</p>
                     </article>
                     <article class="assumption">
-                        <h3>Display formatting in the current build</h3>
-                        <p>Results are formatted using US-dollar currency styling in the app's current implementation. That is a display choice, not a statement about account currency or geography.</p>
+                        <h3>Inflation and currency</h3>
+                        <p>Inflation is optional and affects only the "In today's money" figure; your deposits are not increased over time. The currency setting changes the symbol and does not convert amounts.</p>
                     </article>
                 </div>
 
@@ -628,15 +632,15 @@
                     </article>
                     <article class="faq">
                         <h3>Does the app send my numbers anywhere?</h3>
-                        <p>No investment inputs are sent to a server. Calculations happen locally on the device. The app may remember basic interface preferences such as onboarding completion, appearance mode, and language.</p>
+                        <p>No. Calculations happen on your device. Your numbers and settings are saved there so you can continue later, and we cannot see them. They leave the app only if you share a result, or as part of your own device backup.</p>
                     </article>
                     <article class="faq">
-                        <h3>Can I use both monthly and yearly contributions?</h3>
-                        <p>Yes. The current implementation supports both at the same time, and both are included in the future value calculation.</p>
+                        <h3>Can I use both monthly and yearly deposits?</h3>
+                        <p>Yes. Both are included in the result.</p>
                     </article>
                     <article class="faq">
                         <h3>Why is the result only an estimate?</h3>
-                        <p>Because the model assumes a fixed return and ignores factors like volatility, fees, taxes, inflation, and withdrawals. Real portfolios do not grow in a perfectly smooth line.</p>
+                        <p>Because it assumes a fixed return and leaves out volatility, fees, taxes, and withdrawals. Real portfolios do not grow in a smooth line.</p>
                     </article>
                 </div>
             </div>
@@ -651,7 +655,7 @@
                 <a href="./support.html">Support</a>
                 <a href="./privacy-policy.html">Privacy Policy</a>
             </div>
-            <p style="margin-top: 14px;">Last updated: April 11, 2026</p>
+            <p style="margin-top: 14px;">Last updated: December 22, 2026</p>
         </div>
     </footer>
 </body>
